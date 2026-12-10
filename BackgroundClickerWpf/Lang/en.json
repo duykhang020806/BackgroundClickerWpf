@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "code": "en",
+    "name": "English"
+  },
+  "app": {
+    "title": "Background Clicker"
+  },
+  "nav": {
+    "minimize": "Minimize",
+    "close": "Close",
+    "language": "Language"
+  },
+  "mode": {
+    "single": "Single Click",
+    "recordBg": "Record Click (Bg)",
+    "recordFull": "Record Key + Click"
+  },
+  "single": {
+    "windowTitle": "Window title",
+    "windowList": "Select app",
+    "noDesktopApps": "No open desktop windows found.",
+    "coordinates": "Coordinates",
+    "pickPoint": "Pick point (F10)",
+    "cancelPick": "Cancel (Esc)",
+    "interval": "Interval",
+    "unitSeconds": "seconds",
+    "hint": "1. Click Pick point (F10), hover the target spot, then press F10 (or hold click 3s).\n2. Press F8 to click in background without moving the cursor or stealing focus."
+  },
+  "recorder": {
+    "profileLabel": "Record",
+    "profileDefault": "Record {0}",
+    "emptyListHint": "No recordings yet. Click + New Record (F7) to start.",
+    "button": {
+      "record": "+ New Record (F7)",
+      "reRecord": "Overwrite",
+      "stopRecord": "Stop Recording (F7)",
+      "stopRecordElapsed": "Stop Recording (F7) • {0}",
+      "clear": "Clear",
+      "newProfile": "New",
+      "renameProfile": "Rename",
+      "deleteProfile": "Delete",
+      "saveName": "Save",
+      "cancelName": "Cancel"
+    },
+    "summary": {
+      "empty": "No recording yet. Press F7 to start.",
+      "recording": "Recording… {0}",
+      "playing": "Playing ({0}s)…",
+      "ready": "Ready to play ({0}s)"
+    },
+    "status": {
+      "recordingBg": "Recording mouse actions… Press F7 to stop.",
+      "recordingFull": "Recording keyboard and mouse… Press F7 to stop.",
+      "recorded": "Recorded ({0}s). Press F8 to start.",
+      "playingBg": "Playing mouse actions in background… Press F8 to stop.",
+      "playingFull": "Playing keyboard and mouse… Press F8 to stop.",
+      "completed": "Playback finished.",
+      "empty": "No actions were recorded.",
+      "noRecording": "No recording yet. Press F7 to record first.",
+      "cleared": "Recording cleared.",
+      "hookError": "Could not start the input hooks.",
+      "profileCreated": "Created profile \"{0}\".",
+      "profileRenamed": "Renamed profile to \"{0}\".",
+      "profileDeleted": "Deleted profile \"{0}\".",
+      "profileNameEmpty": "Profile name cannot be empty."
+    },
+    "hintBg": "F7: Record / stop recording mouse actions (move, click, drag, scroll).\nF8: Play in background without moving the cursor or stealing focus.",
+    "hintFull": "F7: Record / stop recording both keyboard and mouse.\nF8: Auto-focus the target window and play back with real mouse + keyboard."
+  },
+  "playback": {
+    "autoRepeat": "Auto-repeat",
+    "repeatCount": "Repeat count",
+    "repeatHint": "times (0 = infinite)",
+    "start": "Start (F8)",
+    "stop": "Stop (F8)"
+  },
+  "status": {
+    "idle": "Idle",
+    "running": "Running",
+    "stoppedByUser": "Stopped by user",
+    "clickSent": "Click sent",
+    "completedCount": "Finished ({0} times).",
+    "noTarget": "Enter a target window title or pick a point first.",
+    "invalidCoordinates": "X and Y must both be valid whole numbers.",
+    "zeroCoordinates": "X and Y cannot both be 0.",
+    "invalidInterval": "Interval must be greater than 0 seconds.",
+    "invalidRepeat": "Repeat count must be a non-negative whole number.",
+    "targetNotFoundTitle": "Target window not found. Check the title or pick again.",
+    "captureArmed": "Hover the target and press F10 (or hold left click 3s). Esc cancels.",
+    "captureCancelled": "Point selection cancelled.",
+    "noWindowDetected": "No window detected under the cursor.",
+    "targetCaptured": "Target point captured.",
+    "windowSelected": "Selected window: {0}",
+    "clickCount": "Clicks: {0}",
+    "clickCountTooltip": "Click to reset counter",
+    "clickCountReset": "Click counter reset."
+  }
+}

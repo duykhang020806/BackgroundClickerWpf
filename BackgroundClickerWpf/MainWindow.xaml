@@ -1,0 +1,267 @@
+<Window x:Class="BackgroundClicker.Wpf.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:i18n="clr-namespace:BackgroundClicker.Wpf.I18n" Title="Background Clicker" Height="545" Width="580" Icon="assets/icon.ico" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" ResizeMode="CanMinimize">
+  <Border Background="{StaticResource SurfaceBaseBrush}" BorderBrush="{StaticResource LineStrongBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusLarge}" TextElement.FontFamily="{StaticResource FontUI}" TextElement.FontSize="{StaticResource FontSizeBody}" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="44" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="34" />
+      </Grid.RowDefinitions>
+      <Grid Grid.Row="0" Background="{StaticResource SurfacePanelBrush}" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="18,0,0,0" Text="{i18n:T app.title}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Stretch">
+          <ComboBox Name="LanguageComboBox" Style="{StaticResource AppComboBox}" Width="118" Height="28" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="{i18n:T nav.language}" SelectionChanged="LanguageComboBox_SelectionChanged" />
+          <Button Content="—" Style="{StaticResource TitleBarButton}" ToolTip="{i18n:T nav.minimize}" Click="MinimizeButton_Click" />
+          <Button Content="×" FontSize="17" Style="{StaticResource TitleBarCloseButton}" ToolTip="{i18n:T nav.close}" Click="CloseButton_Click" />
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="18,14,18,12">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource SurfaceInputBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusLarge}" Padding="4" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="4" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="4" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <RadioButton Name="SinglePointModeRadio" Grid.Column="0" GroupName="AppMode" Style="{StaticResource ModeTabRadio}" IsChecked="True" Content="{i18n:T mode.single}" Checked="TargetMode_Changed" />
+            <RadioButton Name="RecordBgModeRadio" Grid.Column="2" GroupName="AppMode" Style="{StaticResource ModeTabRadio}" Content="{i18n:T mode.recordBg}" Checked="TargetMode_Changed" />
+            <RadioButton Name="RecordFullModeRadio" Grid.Column="4" GroupName="AppMode" Style="{StaticResource ModeTabRadio}" Content="{i18n:T mode.recordFull}" Checked="TargetMode_Changed" />
+          </Grid>
+        </Border>
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+          <Border Name="SinglePanel" Style="{StaticResource Card}" Padding="16,14" VerticalAlignment="Top">
+            <StackPanel>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="116" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{i18n:T single.windowTitle}" />
+                <Grid Grid.Column="1">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBox Name="WindowTitleTextBox" Grid.Column="0" TextChanged="SettingField_TextChanged" />
+                  <Button Name="WindowListButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="34" MinWidth="118" Content="{i18n:T single.windowList}" Click="WindowListButton_Click" />
+                  <Popup Name="WindowListPopup" PlacementTarget="{Binding ElementName=WindowTitleTextBox}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="None">
+                    <Border Margin="0,4,0,0" MinWidth="360" MaxWidth="430" MaxHeight="240" BorderThickness="1" SnapsToDevicePixels="True" Background="{StaticResource SurfaceRaisedBrush}" BorderBrush="{StaticResource LineStrongBrush}" CornerRadius="{StaticResource Radius}">
+                      <ListBox Name="DesktopWindowsListBox" Background="#00FFFFFF" BorderThickness="0" Padding="4" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="DesktopWindowsListBox_PreviewMouseLeftButtonUp" KeyDown="DesktopWindowsListBox_KeyDown">
+                        <ListBox.ItemContainerStyle>
+                          <Style TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                            <Setter Property="Background" Value="#00FFFFFF" />
+                            <Setter Property="Padding" Value="10,7" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                              <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                  <Border Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{StaticResource Radius}" SnapsToDevicePixels="True">
+                                    <ContentPresenter />
+                                  </Border>
+                                  <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                      <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                      <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBrush}" />
+                                      <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
+                                    </Trigger>
+                                  </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                              </Setter.Value>
+                            </Setter>
+                          </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                          <DataTemplate>
+                            <Grid>
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="Auto" />
+                              </Grid.ColumnDefinitions>
+                              <TextBlock Grid.Column="0" Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontSize="{StaticResource FontSizeSmall}" VerticalAlignment="Center" />
+                              <TextBlock Grid.Column="2" Text="{Binding ProcessName}" Foreground="{StaticResource TextDimBrush}" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource FontSizeMicro}" VerticalAlignment="Center" />
+                            </Grid>
+                          </DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                    </Border>
+                  </Popup>
+                </Grid>
+              </Grid>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="116" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{i18n:T single.coordinates}" />
+                <Grid Grid.Column="1">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="X" Style="{StaticResource FieldLabel}" FontFamily="{StaticResource FontMono}" Margin="0,0,6,0" />
+                  <TextBox Name="XCoordTextBox" Grid.Column="1" Style="{StaticResource NumericTextBox}" TextChanged="SettingField_TextChanged" />
+                  <TextBlock Grid.Column="3" Text="Y" Style="{StaticResource FieldLabel}" FontFamily="{StaticResource FontMono}" Margin="0,0,6,0" />
+                  <TextBox Name="YCoordTextBox" Grid.Column="4" Style="{StaticResource NumericTextBox}" TextChanged="SettingField_TextChanged" />
+                  <Button Name="AutoSetupButton" Grid.Column="6" Style="{StaticResource SecondaryButton}" Height="34" MinWidth="118" Content="{i18n:T single.pickPoint}" Click="AutoSetupButton_Click" />
+                </Grid>
+              </Grid>
+              <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="116" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource FieldLabel}" Text="{i18n:T single.interval}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBox Name="IntervalTextBox" Text="1.0" Style="{StaticResource NumericTextBox}" Width="72" TextChanged="SettingField_TextChanged" />
+                  <TextBlock Style="{StaticResource FieldLabel}" Margin="6,0,12,0" Foreground="{StaticResource TextMutedBrush}" Text="{i18n:T single.unitSeconds}" />
+                  <Button Content="0.1" Tag="0.1" Style="{StaticResource PresetButton}" Margin="0,0,6,0" Click="IntervalPreset_Click" />
+                  <Button Content="2.5" Tag="2.5" Style="{StaticResource PresetButton}" Margin="0,0,6,0" Click="IntervalPreset_Click" />
+                  <Button Content="5" Tag="5" Style="{StaticResource PresetButton}" Margin="0,0,6,0" Click="IntervalPreset_Click" />
+                  <Button Content="10" Tag="10" Style="{StaticResource PresetButton}" Click="IntervalPreset_Click" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Style="{StaticResource HintText}" Text="{i18n:T single.hint}" />
+            </StackPanel>
+          </Border>
+          <Border Name="RecordPanel" Style="{StaticResource Card}" Padding="16,14" VerticalAlignment="Top" Visibility="Collapsed">
+            <StackPanel>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Name="RecordButton" Grid.Column="0" Style="{StaticResource SecondaryButton}" Height="36" Content="{i18n:T recorder.button.record}" Click="RecordButton_Click" />
+                <Button Name="ReRecordButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="36" MinWidth="96" Content="{i18n:T recorder.button.reRecord}" Click="ReRecordButton_Click" />
+              </Grid>
+              <Grid Name="ProfileRenameGrid" Margin="0,0,0,10" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Name="ProfileRenameTextBox" Grid.Column="0" Height="32" KeyDown="ProfileRenameTextBox_KeyDown" />
+                <Button Name="SaveProfileNameButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="32" MinWidth="58" Content="{i18n:T recorder.button.saveName}" Click="SaveProfileNameButton_Click" />
+                <Button Name="CancelProfileNameButton" Grid.Column="4" Style="{StaticResource SecondaryButton}" Height="32" MinWidth="58" Content="{i18n:T recorder.button.cancelName}" Click="CancelProfileNameButton_Click" />
+              </Grid>
+              <Border Style="{StaticResource InsetPanel}" Padding="4" Height="116" Margin="0,0,0,10">
+                <Grid>
+                  <ListBox Name="RecordListBox" Background="#00FFFFFF" BorderThickness="0" SelectedValuePath="Id" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="RecordListBox_SelectionChanged" MouseDoubleClick="RecordListBox_MouseDoubleClick">
+                    <ListBox.ItemContainerStyle>
+                      <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Foreground" Value="{StaticResource TextDimBrush}" />
+                        <Setter Property="Background" Value="#00FFFFFF" />
+                        <Setter Property="Padding" Value="8,5" />
+                        <Setter Property="Margin" Value="0,0,0,2" />
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Template">
+                          <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                              <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="#00FFFFFF" BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="{StaticResource Radius}" SnapsToDevicePixels="True">
+                                <ContentPresenter />
+                              </Border>
+                              <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                  <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                  <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                  <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentSubtleBrush}" />
+                                  <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                  <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                </Trigger>
+                              </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                          </Setter.Value>
+                        </Setter>
+                      </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                      <DataTemplate>
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                          <TextBlock Grid.Column="2" Text="{Binding DurationLabel}" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                          <Button Grid.Column="4" Content="✎" Tag="{Binding Id}" Style="{StaticResource GhostButton}" Width="24" Height="22" Padding="0" FontSize="12" ToolTip="{i18n:T recorder.button.renameProfile}" Click="RowRenameButton_Click" />
+                          <Button Grid.Column="6" Content="×" Tag="{Binding Id}" Style="{StaticResource GhostButton}" Width="24" Height="22" Padding="0" FontSize="14" ToolTip="{i18n:T recorder.button.deleteProfile}" Click="RowDeleteButton_Click" />
+                        </Grid>
+                      </DataTemplate>
+                    </ListBox.ItemTemplate>
+                  </ListBox>
+                  <TextBlock Name="EmptyRecordListText" Text="{i18n:T recorder.emptyListHint}" Foreground="{StaticResource TextMutedBrush}" FontSize="{StaticResource FontSizeSmall}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" />
+                </Grid>
+              </Border>
+              <TextBlock Name="RecordModeHintText" Style="{StaticResource HintText}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="16,14">
+          <StackPanel>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Name="EnableAutoRepeatCheckBox" Grid.Column="0" Style="{StaticResource ToggleSwitchStrong}" Margin="0" VerticalAlignment="Center" Content="{i18n:T playback.autoRepeat}" Checked="EnableAutoRepeatCheckBox_Changed" Unchecked="EnableAutoRepeatCheckBox_Changed" />
+              <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource FieldLabel}" Margin="0,0,8,0" Text="{i18n:T playback.repeatCount}" />
+                <TextBox Name="RepeatCountTextBox" Text="0" Style="{StaticResource NumericTextBox}" Width="66" Height="30" TextChanged="SettingField_TextChanged" />
+                <TextBlock Style="{StaticResource FieldLabel}" Margin="8,0,0,0" Foreground="{StaticResource TextMutedBrush}" Text="{i18n:T playback.repeatHint}" />
+              </StackPanel>
+            </Grid>
+            <Button Name="ExecutionButton" Style="{StaticResource PrimaryButton}" Height="42" Content="{i18n:T playback.start}" Click="ExecutionButton_Click" />
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" Background="{StaticResource SurfacePanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8">
+        <Grid Margin="18,0,18,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="VersionTextBlock" Grid.Column="0" Text="v1.0.0" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+          <Button Name="ClickCountButton" Grid.Column="1" Style="{StaticResource PresetButton}" Height="22" Margin="12,0,12,0" Padding="8,0" ToolTip="{i18n:T status.clickCountTooltip}" Click="ClickCountButton_Click" />
+          <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Ellipse Name="StatusDot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center" Fill="{StaticResource StateIdleBrush}" />
+            <TextBlock Name="StatusTextBlock" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextDimBrush}" TextTrimming="CharacterEllipsis" MaxWidth="340" Text="{i18n:T status.idle}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

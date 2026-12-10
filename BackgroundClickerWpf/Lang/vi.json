@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "code": "vi",
+    "name": "Tiếng Việt"
+  },
+  "app": {
+    "title": "Background Clicker"
+  },
+  "nav": {
+    "minimize": "Thu nhỏ",
+    "close": "Đóng",
+    "language": "Ngôn ngữ"
+  },
+  "mode": {
+    "single": "Click 1 điểm",
+    "recordBg": "Record Chuột (Nền)",
+    "recordFull": "Record Phím + Chuột"
+  },
+  "single": {
+    "windowTitle": "Tiêu đề cửa sổ",
+    "windowList": "Chọn app",
+    "noDesktopApps": "Không tìm thấy cửa sổ ứng dụng nào đang mở.",
+    "coordinates": "Tọa độ",
+    "pickPoint": "Chọn điểm (F10)",
+    "cancelPick": "Hủy chọn (Esc)",
+    "interval": "Chu kỳ",
+    "unitSeconds": "giây",
+    "hint": "1. Nhấn Chọn điểm (F10), rê chuột tới vị trí cần click rồi nhấn F10 (hoặc giữ chuột 3s).\n2. Nhấn F8 để click ngầm vào cửa sổ mục tiêu, không chiếm chuột hay focus."
+  },
+  "recorder": {
+    "profileLabel": "Bản ghi",
+    "profileDefault": "Bản ghi {0}",
+    "emptyListHint": "Chưa có bản ghi nào. Nhấn + Ghi mới (F7) để bắt đầu.",
+    "button": {
+      "record": "+ Ghi mới (F7)",
+      "reRecord": "Ghi lại",
+      "stopRecord": "Dừng ghi (F7)",
+      "stopRecordElapsed": "Dừng ghi (F7) • {0}",
+      "clear": "Xóa bản ghi",
+      "newProfile": "Mới",
+      "renameProfile": "Đổi tên",
+      "deleteProfile": "Xóa",
+      "saveName": "Lưu",
+      "cancelName": "Hủy"
+    },
+    "summary": {
+      "empty": "Chưa có bản ghi. Nhấn F7 để bắt đầu ghi.",
+      "recording": "Đang ghi… {0}",
+      "playing": "Đang chạy ({0}s)…",
+      "ready": "Sẵn sàng chạy ({0}s)"
+    },
+    "status": {
+      "recordingBg": "Đang ghi thao tác chuột… Nhấn F7 để dừng.",
+      "recordingFull": "Đang ghi phím & chuột… Nhấn F7 để dừng.",
+      "recorded": "Đã ghi xong ({0}s). Nhấn F8 để chạy.",
+      "playingBg": "Đang chạy chuột ngầm… Nhấn F8 để dừng.",
+      "playingFull": "Đang chạy phím & chuột… Nhấn F8 để dừng.",
+      "completed": "Đã chạy xong.",
+      "empty": "Chưa ghi được thao tác nào.",
+      "noRecording": "Chưa có bản ghi. Hãy nhấn F7 để ghi trước.",
+      "cleared": "Đã xóa bản ghi.",
+      "hookError": "Không thể khởi tạo hook ghi thao tác.",
+      "profileCreated": "Đã tạo hồ sơ \"{0}\".",
+      "profileRenamed": "Đã đổi tên hồ sơ thành \"{0}\".",
+      "profileDeleted": "Đã xóa hồ sơ \"{0}\".",
+      "profileNameEmpty": "Tên hồ sơ không được để trống."
+    },
+    "hintBg": "F7: Ghi / dừng ghi thao tác chuột (di chuyển, click, kéo thả, cuộn).\nF8: Phát ngầm vào cửa sổ mục tiêu, không di chuyển chuột hay focus.",
+    "hintFull": "F7: Ghi / dừng ghi cả bàn phím và chuột.\nF8: Tự động focus cửa sổ mục tiêu và phát lại bằng chuột + phím thật."
+  },
+  "playback": {
+    "autoRepeat": "Tự động lặp lại",
+    "repeatCount": "Số lần lặp",
+    "repeatHint": "lần (0 = vô hạn)",
+    "start": "Bắt đầu (F8)",
+    "stop": "Dừng (F8)"
+  },
+  "status": {
+    "idle": "Đang chờ",
+    "running": "Đang chạy",
+    "stoppedByUser": "Đã dừng bởi người dùng",
+    "clickSent": "Đã gửi click",
+    "completedCount": "Đã hoàn thành ({0} lần).",
+    "noTarget": "Hãy nhập tiêu đề cửa sổ hoặc chọn điểm trước.",
+    "invalidCoordinates": "X và Y phải là số nguyên hợp lệ.",
+    "zeroCoordinates": "X và Y không thể cùng bằng 0.",
+    "invalidInterval": "Chu kỳ phải lớn hơn 0 giây.",
+    "invalidRepeat": "Số lần lặp phải là số nguyên >= 0.",
+    "targetNotFoundTitle": "Không tìm thấy cửa sổ mục tiêu. Hãy kiểm tra lại hoặc chọn lại điểm.",
+    "captureArmed": "Di chuột vào điểm mục tiêu và nhấn F10 (hoặc giữ chuột 3s). Esc để hủy.",
+    "captureCancelled": "Đã hủy chọn điểm.",
+    "noWindowDetected": "Không phát hiện cửa sổ nào dưới con trỏ.",
+    "targetCaptured": "Đã lấy xong tọa độ mục tiêu.",
+    "windowSelected": "Đã chọn cửa sổ: {0}",
+    "clickCount": "Đã click: {0}",
+    "clickCountTooltip": "Bấm để đặt lại bộ đếm",
+    "clickCountReset": "Đã đặt lại bộ đếm click."
+  }
+}
