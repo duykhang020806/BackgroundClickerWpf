@@ -35,11 +35,7 @@
 
 ## Download
 
-Download the latest release from [GitHub Releases](https://github.com/duykhang020806/BackgroundClickerWpf/releases/latest).
-
-1. Download **`BackgroundClickerWpf-v1.0.0-win.zip`**.
-2. Extract the archive and keep `BackgroundClickerWpf.exe` and `BackgroundClickerWpf.exe.config` in the same folder.
-3. Run `BackgroundClickerWpf.exe`.
+Download **`BackgroundClickerWpf.exe`** from [GitHub Releases](https://github.com/duykhang020806/BackgroundClickerWpf/releases/latest) and run it directly.
 
 **Requirements:** Windows with **.NET Framework 4.7.2 or 4.8** (included on modern Windows versions; no .NET SDK required).
 
